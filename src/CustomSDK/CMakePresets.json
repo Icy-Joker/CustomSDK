@@ -1,0 +1,287 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 19,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "hidden": true,
+      "name": "default",
+      "description": "",
+      "binaryDir": "${sourceParentDir}/build/${presetName}",
+      "environment": {
+        "SecondParty": "$penv{SecondParty}",
+        "ThirdParty": "$penv{ThirdParty}",
+        "BOOST_DIR": "$penv{ThirdParty}/boost",
+        "QT_DIR": "$penv{ThirdParty}/qt"
+      }
+    },
+    {
+      "hidden": true,
+      "name": "debug",
+      "inherits": [
+        "default"
+      ],
+      "description": "",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "hidden": true,
+      "name": "relwithdebinfo",
+      "inherits": [
+        "default"
+      ],
+      "description": "",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "hidden": true,
+      "name": "release",
+      "inherits": [
+        "default"
+      ],
+      "description": "",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "hidden": true,
+      "name": "windows",
+      "inherits": [
+        "default"
+      ],
+      "description": "",
+      "condition": {
+        "lhs": "${hostSystemName}",
+        "type": "equals",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "hidden": true,
+      "name": "linux",
+      "inherits": [
+        "default"
+      ],
+      "description": "",
+      "condition": {
+        "lhs": "${hostSystemName}",
+        "type": "equals",
+        "rhs": "Linux"
+      }
+    },
+    {
+      "hidden": true,
+      "name": "darwin",
+      "inherits": [
+        "default"
+      ],
+      "description": "",
+      "condition": {
+        "lhs": "${hostSystemName}",
+        "type": "equals",
+        "rhs": "Darwin"
+      }
+    },
+    {
+      "hidden": true,
+      "name": "vc140",
+      "inherits": [
+        "default"
+      ],
+      "toolset": "v140"
+    },
+    {
+      "hidden": true,
+      "name": "vc141",
+      "inherits": [
+        "default"
+      ],
+      "toolset": "v141"
+    },
+    {
+      "hidden": true,
+      "name": "vc142",
+      "inherits": [
+        "default"
+      ],
+      "toolset": "v142"
+    },
+    {
+      "hidden": true,
+      "name": "vc143",
+      "inherits": [
+        "default"
+      ],
+      "toolset": "v143"
+    },
+    {
+      "hidden": false,
+      "name": "default-windows-vc141-x64",
+      "displayName": "default-windows-vc141-x64",
+      "inherits": [
+        "default",
+        "windows",
+        "vc141"
+      ],
+      "architecture": "x64",
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "default-windows-vc141-x86",
+      "displayName": "default-windows-vc141-x86",
+      "inherits": [
+        "default",
+        "windows",
+        "vc141"
+      ],
+      "architecture": "win32",
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "default-linux-gcc-x64",
+      "displayName": "default-linux-gcc-x64",
+      "inherits": [
+        "default",
+        "linux"
+      ],
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "default-linux-gcc-x86",
+      "displayName": "default-linux-gcc-x86",
+      "inherits": [
+        "default",
+        "linux"
+      ],
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "default-darwin-gcc-x64",
+      "displayName": "default-darwin-gcc-x64",
+      "inherits": [
+        "default",
+        "darwin"
+      ],
+      "description": ""
+    }
+  ],
+  "buildPresets": [
+    {
+      "hidden": false,
+      "name": "ci-windows-vc141-x64",
+      "displayName": "ci-windows-vc141-x64",
+      "configurePreset": "default-windows-vc141-x64",
+      "condition": {
+        "type": "allOf",
+        "conditions": [
+          {
+            "lhs": "${hostSystemName}",
+            "type": "equals",
+            "rhs": "Windows"
+          },
+          {
+            "lhs": "$penv{GITLAB_CI}",
+            "type": "equals",
+            "rhs": "true"
+          }
+        ]
+      }
+    },
+    {
+      "hidden": false,
+      "name": "ci-windows-vc141-x86",
+      "displayName": "ci-windows-vc141-x86",
+      "configurePreset": "default-windows-vc141-x86",
+      "condition": {
+        "type": "allOf",
+        "conditions": [
+          {
+            "lhs": "${hostSystemName}",
+            "type": "equals",
+            "rhs": "Windows"
+          },
+          {
+            "lhs": "$penv{GITLAB_CI}",
+            "type": "equals",
+            "rhs": "true"
+          }
+        ]
+      }
+    },
+    {
+      "hidden": false,
+      "name": "ci-linux-gcc-x64",
+      "displayName": "ci-linux-gcc-x64",
+      "configurePreset": "default-linux-gcc-x64",
+      "condition": {
+        "type": "allOf",
+        "conditions": [
+          {
+            "lhs": "${hostSystemName}",
+            "type": "equals",
+            "rhs": "Linux"
+          },
+          {
+            "lhs": "$penv{GITLAB_CI}",
+            "type": "equals",
+            "rhs": "true"
+          }
+        ]
+      }
+    },
+    {
+      "hidden": false,
+      "name": "ci-linux-gcc-x86",
+      "displayName": "ci-linux-gcc-x86",
+      "configurePreset": "default-linux-gcc-x86",
+      "condition": {
+        "type": "allOf",
+        "conditions": [
+          {
+            "lhs": "${hostSystemName}",
+            "type": "equals",
+            "rhs": "Linux"
+          },
+          {
+            "lhs": "$penv{GITLAB_CI}",
+            "type": "equals",
+            "rhs": "true"
+          }
+        ]
+      }
+    },
+    {
+      "hidden": false,
+      "name": "ci-darwin-gcc-x64",
+      "displayName": "ci-darwin-gcc-x64",
+      "configurePreset": "default-darwin-gcc-x64",
+      "condition": {
+        "type": "allOf",
+        "conditions": [
+          {
+            "lhs": "${hostSystemName}",
+            "type": "equals",
+            "rhs": "Darwin"
+          },
+          {
+            "lhs": "$penv{GITLAB_CI}",
+            "type": "equals",
+            "rhs": "true"
+          }
+        ]
+      }
+    }
+  ]
+}

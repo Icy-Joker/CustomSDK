@@ -1,0 +1,148 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 23,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "hidden": true,
+      "name": "env",
+      "inherits": [
+        "default"
+      ],
+      "description": "",
+      "cacheVariables": {
+        "CMAKE_INSTALL_PREFIX": "${sourceParentDir}/sdk/${presetName}"
+      },
+      "environment": {
+        "SecondParty": "$penv{SecondParty}",
+        "ThirdParty": "$penv{ThirdParty}",
+        "BOOST_DIR": "$penv{ThirdParty}/boost",
+        "QT_DIR": "$penv{ThirdParty}/qt"
+      }
+    },
+    {
+      "hidden": false,
+      "name": "debug-windows-vc141-x64",
+      "displayName": "debug-windows-vc141-x64",
+      "inherits": [
+        "env",
+        "default-windows-vc141-x64",
+        "debug"
+      ],
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "debug-windows-vc141-x86",
+      "displayName": "debug-windows-vc141-x86",
+      "inherits": [
+        "env",
+        "default-windows-vc141-x86",
+        "debug"
+      ],
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "debug-linux-gcc-x64",
+      "displayName": "debug-linux-gcc-x64",
+      "inherits": [
+        "env",
+        "default-linux-gcc-x64",
+        "debug"
+      ],
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "debug-linux-gcc-x86",
+      "displayName": "debug-linux-gcc-x86",
+      "inherits": [
+        "env",
+        "default-linux-gcc-x86",
+        "debug"
+      ],
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "debug-darwin-gcc-x64",
+      "displayName": "debug-darwin-gcc-x64",
+      "inherits": [
+        "env",
+        "default-darwin-gcc-x64",
+        "debug"
+      ],
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "relwithdebinfo-darwin-gcc-x64",
+      "displayName": "relwithdebinfo-darwin-gcc-x64",
+      "inherits": [
+        "env",
+        "default-darwin-gcc-x64",
+        "relwithdebinfo"
+      ],
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "release-windows-vc141-x64",
+      "displayName": "release-windows-vc141-x64",
+      "inherits": [
+        "env",
+        "default-windows-vc141-x64",
+        "release"
+      ],
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "release-windows-vc141-x86",
+      "displayName": "release-windows-vc141-x86",
+      "inherits": [
+        "env",
+        "default-windows-vc141-x86",
+        "release"
+      ],
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "release-linux-gcc-x64",
+      "displayName": "release-linux-gcc-x64",
+      "inherits": [
+        "env",
+        "default-linux-gcc-x64",
+        "release"
+      ],
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "release-linux-gcc-x86",
+      "displayName": "release-linux-gcc-x86",
+      "inherits": [
+        "env",
+        "default-linux-gcc-x86",
+        "release"
+      ],
+      "description": ""
+    },
+    {
+      "hidden": false,
+      "name": "release-darwin-gcc-x64",
+      "displayName": "release-darwin-gcc-x64",
+      "inherits": [
+        "env",
+        "default-darwin-gcc-x64",
+        "release"
+      ],
+      "description": ""
+    }
+  ]
+}
