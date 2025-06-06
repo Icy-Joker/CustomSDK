@@ -1,0 +1,46 @@
+name: GitHub actions for building "UniversalTemplate"
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    runs-on: ${{matrix.os}}
+    
+    strategy:
+      # Set fail-fast to false to ensure that feedback is delivered for all matrix combinations. Consider changing this to true when your workflow is stable.
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest]
+        build_type: [ Release ]
+        c_compiler: [ gcc ]
+    
+    steps:
+      - name: Install toolchain
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt update
+          sudo apt install -y gcc-multilib g++-multilib
+      
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set reusable strings
+        id: strings
+        shell: bash
+        run: |
+          echo "build-output-dir=${{github.workspace}}/src/build" >> "$GITHUB_OUTPUT"
+          echo "build-output-dir=${{github.workspace}}/src/build" >> "$GITHUB_OUTPUT"
+      
+      - name: CMake Configure
+        working-directory: "src/${{github.event.repository.name}}"
+        run: >
+          cmake --preset "default-linux-gcc-x64"
+      
+      - name: Build
+        working-directory: "src/${{github.event.repository.name}}"
+        run: >
+          cmake --build --preset "ci-linux-gcc-x64" --config "Release" --target "install" --parallel "$(nproc)"
