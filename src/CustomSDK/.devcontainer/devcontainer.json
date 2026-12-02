@@ -1,0 +1,41 @@
+{
+    "name": "UniversalTemplate Development",
+    "image": "192.168.0.104:5000/library/ubuntu:latest",
+    "runArgs": [
+        "--name",
+        "development"
+    ],
+
+   customizations : {
+    // Configure JetBrains IDE-specific properties
+    jetbrains : {
+      backend : "CLion",
+      settings : {
+        "com.intellij:app:EditorSettings.is_ensure_newline_at_eof": true,
+        "com.intellij:app:EditorSettings.remove_trailing_blank_lines": true,
+        "com.intellij:app:VcsApplicationSettings.show_diff_on_double_click": true
+        // IDE settings can be added via “Show context actions”|“Add currently modified settings from IDE”.
+        // A complete list of supported settings is also available through auto-completion
+      },
+      plugins: [
+        // A set of plugin IDs.
+        // Plugin ID can be found on the corresponding plugin’s page at https://plugins.jetbrains.com.
+      ]
+    }
+  },
+  features: {
+    // "ghcr.io/devcontainers/features/git" : {},
+    // Add additional features to your project using auto-completion.
+  },
+
+    "remoteUser": "root",
+
+    "workspaceFolder": "/home/ubuntu/WorkSpace/Git/${localWorkspaceFolderBasename}",
+
+    "workspaceMount": "type=bind,source=${localWorkspaceFolder},target=/home/ubuntu/WorkSpace/Git/${localWorkspaceFolderBasename}",
+
+    "containerEnv": {
+        "ContainerSystemName": "Linux",
+        "TZ": "Asia/Shanghai"
+    }
+}
